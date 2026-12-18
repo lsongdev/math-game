@@ -1,49 +1,17 @@
-@import url(https://lsong.org/css/stylesheet.css);
-@import url(https://lsong.org/stylesheets/card.css);
-@import url(https://lsong.org/stylesheets/progressbar.css);
-
-body {
-  text-align: center;
-}
-
-form {
-  margin-top: 10px;
-}
-
-#app .input {
-  font-size: 2em;
-  padding: 12px;
-  text-align: center;
-  border-radius: 8px;
-}
-
-.question {
-  font-size: 28px;
-  font-weight: bold;
-  margin-bottom: 20px;
-  text-align: center;
-  color: #2c3e50;
-}
-
-.game-info {
-  display: flex;
-  justify-content: space-around;
-  background-color: #ecf0f1;
-  padding: 15px;
-  border-radius: 8px;
-  margin-top: 20px;
-}
-
-.game-info p {
-  margin: 0;
-  display: flex;
-  font-size: 18px;
-  font-weight: 600;
-  flex-direction: column;
-  align-items: center;
-}
-
-.game-over h3 {
-  color: #e74c3c;
-  margin-bottom: 15px;
-}
+:root{color-scheme:dark;font-family:system-ui,sans-serif;color:#f6f3ff;background:#101326;--surface:#1c213d;--border:#343a5d;--muted:#b2b9d6;--accent:#c4b0ff}
+*{box-sizing:border-box}
+body{margin:0;min-block-size:100dvh;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;align-items:center;background:radial-gradient(ellipse at 50% 0,#252951,transparent 65%)}
+main{width:min(100%,420px);margin:auto;display:grid;gap:clamp(7px,1.5dvh,13px)}
+header{display:flex;gap:10px;align-items:center}header img{border-radius:12px}header p,.tag,.stats span,.timer{font-size:.68rem;font-weight:800;letter-spacing:.13em;color:var(--muted)}p,h1,h2{margin:0}h1{font-size:clamp(1.12rem,4vw,1.5rem)}header button{margin-left:auto;width:44px;min-width:44px}
+button{font:inherit;font-weight:750;color:inherit;background:#292f51;border:1px solid var(--border);border-radius:10px;min-block-size:44px;padding:0 9px;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid #fff;outline-offset:2px}button:not(:disabled):active{background:#343d67}button:disabled{opacity:.52}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stats div{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:6px 9px;display:flex;justify-content:space-between;align-items:center;gap:3px}.stats strong{font-variant-numeric:tabular-nums;font-size:1rem}
+.card{border:1px solid var(--border);border-radius:20px;background:var(--surface);padding:clamp(9px,2.4vw,16px);display:grid;gap:6px}.card[hidden]{display:none}.card h2{font-size:2.35rem;line-height:1.1;margin:9px 0}.card p:not(.tag){color:var(--muted);line-height:1.35}.card#ready,.card#result{gap:20px;padding:20px}
+.timer{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}.timer span{white-space:nowrap}
+progress{width:100%;min-width:0;height:7px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:#333959}progress::-webkit-progress-bar{background:#333959}progress::-webkit-progress-value{background:var(--accent);border-radius:20px}progress::-moz-progress-bar{background:var(--accent);border-radius:20px}progress.urgent::-webkit-progress-value{background:#ffacb5}progress.urgent::-moz-progress-bar{background:#ffacb5}
+.problem{text-align:center;font-size:clamp(1.33rem,7vw,2.5rem);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.24}
+.answer{text-align:center;border:1px solid var(--border);border-radius:9px;background:#11152c;min-height:37px;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.keypad button{font-size:1.12rem}.keypad .primary{grid-column:1/-1;font-size:.96rem}.primary{background:var(--accent);color:#18132e;border-color:transparent}.primary:not(:disabled):active{background:#e0d4ff}
+#feedback{min-block-size:1.35em;text-align:center;font-size:.82rem}#feedback[data-state="correct"]{color:#8ce9c1}#feedback[data-state="miss"]{color:#ffb2b7}
+dialog{border:1px solid var(--border);border-radius:18px;color:inherit;background:var(--surface);width:min(90%,390px);padding:21px;line-height:1.5}dialog p{color:var(--muted);margin:.6em 0 1.1em}dialog::backdrop{background:#090a17b5}
+@media(max-height:500px) and (min-width:530px){main{width:min(100%,660px)}#play{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}.timer{grid-column:1}.problem,.answer,#feedback{grid-column:1}.keypad{grid-column:2;grid-row:1/span 4}.keypad button{min-block-size:36px}}
+@media(max-height:400px) and (min-width:530px){main{grid-template-columns:minmax(156px,1fr) minmax(0,2.35fr);align-content:center;align-items:start}header,.stats{grid-column:1}.stats{grid-template-columns:1fr}.card{grid-column:2;grid-row:1/span 2}header img{display:none}}
